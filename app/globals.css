@@ -1,0 +1,239 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #1a1a2e;
+  --accent: #c9a227;
+  --text: #f0e6d3;
+  --text-muted: rgba(240, 230, 211, 0.6);
+}
+
+/* Religion-specific themes */
+[data-religion="buddhism"] {
+  --background: #1a1a2e;
+  --accent: #c9a227;
+  --text: #f0e6d3;
+}
+
+[data-religion="judaism"] {
+  --background: #1a237e;
+  --accent: #ffd700;
+  --text: #f5f5f5;
+}
+
+[data-religion="islam"] {
+  --background: #1b4332;
+  --accent: #d4af37;
+  --text: #f0f4f0;
+}
+
+[data-religion="bible"] {
+  --background: #2c1810;
+  --accent: #c9a227;
+  --text: #f5f0e6;
+}
+
+[data-religion="catholic"] {
+  --background: #2d1f3d;
+  --accent: #c9a227;
+  --text: #f5f0f5;
+}
+
+body {
+  background: linear-gradient(135deg, var(--background) 0%, color-mix(in srgb, var(--background) 80%, black) 100%);
+  color: var(--text);
+  font-family: Georgia, Cambria, serif;
+  min-height: 100vh;
+}
+
+/* RTL support for Hebrew and Arabic */
+[dir="rtl"] {
+  text-align: right;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 3px;
+}
+
+/* Image fade transitions */
+.image-fade-enter {
+  opacity: 0;
+}
+
+.image-fade-enter-active {
+  opacity: 1;
+  transition: opacity 500ms ease-in;
+}
+
+.image-fade-exit {
+  opacity: 1;
+}
+
+.image-fade-exit-active {
+  opacity: 0;
+  transition: opacity 500ms ease-out;
+}
+
+/* Glassmorphism card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+}
+
+/* Accent border */
+.accent-border {
+  border-left: 3px solid var(--accent);
+}
+
+/* Button styles */
+.btn-primary {
+  background: var(--accent);
+  color: var(--background);
+  padding: 12px 24px;
+  border-radius: 25px;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  transition: all 0.3s;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(201, 162, 39, 0.3);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid rgba(201, 162, 39, 0.4);
+  color: var(--accent);
+  padding: 12px 24px;
+  border-radius: 25px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-outline:hover {
+  background: rgba(201, 162, 39, 0.1);
+  border-color: var(--accent);
+}
+
+/* Play button */
+.play-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.play-btn:hover {
+  transform: scale(1.05);
+}
+
+.play-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: var(--background);
+}
+
+/* Progress bar */
+.progress-bar {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width 0.1s linear;
+}
+
+/* Section label */
+.section-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+/* Meditation mode overlay */
+.meditation-overlay {
+  position: fixed;
+  inset: 0;
+  background: black;
+  z-index: 100;
+}
+
+.meditation-image {
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+
+/* Language toggle */
+.lang-toggle {
+  display: flex;
+  gap: 4px;
+}
+
+.lang-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: rgba(240, 230, 211, 0.5);
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.lang-btn.active {
+  background: var(--accent);
+  color: var(--background);
+}
+
+/* Carousel dots */
+.carousel-dots {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(240, 230, 211, 0.3);
+  transition: background 0.3s;
+}
+
+.dot.active {
+  background: var(--accent);
+}
